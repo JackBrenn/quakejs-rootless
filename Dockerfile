@@ -83,7 +83,7 @@ RUN tail -n +165 /tmp/linuxq3ademo-1.11-6.x86.gz.sh | tar -xzO Help/Q3A_EULA.txt
 # whether a file changed by its time and size, so each served file gets a time
 # taken from its content: a new image then only makes players download again
 # what really changed.
-FROM dhi.io/node:24-debian13-dev@sha256:a89b0c42962dcb7359bfd76dfeb3bbcd101b1652661ba20b602fe538925b746e AS node
+FROM dhi.io/node:24-debian13-dev@sha256:c39ce62bfa031e2af95b2d14f8b45ad3dad5f7e18b3f19445fc989fdb35c8cf3 AS node
 
 WORKDIR /quakejs
 COPY quakejs/package.json quakejs/package-lock.json ./
@@ -104,7 +104,7 @@ RUN mkdir base && \
     chmod -R u=rwX,go=rX /quakejs /srv/www /etc/quakejs /usr/share/doc/quakejs-rootless && \
     find /srv/www -type f -exec sh -c 'touch -d "@$((0x$(sha256sum "$1" | cut -c1-7)))" "$1"' _ {} \;
 
-FROM dhi.io/debian-base:trixie-debian13@sha256:76217b8e9d0bdd993a11362216e7a7a4ed17a5dd409751b6fd18c01ecb5ed057
+FROM dhi.io/debian-base:trixie-debian13@sha256:91aacc159d3e46e693c01ff59352811352ebf87c9a1ad520e54684ef0fc4f008
 
 COPY --from=node /usr/bin/node /usr/bin/node
 COPY --from=node /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 /usr/lib/x86_64-linux-gnu/
