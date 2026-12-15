@@ -13,7 +13,7 @@ ADD --checksum=sha256:865d50e632a4d30366c465da96cfcf9067fe2d2abca6496f51b0001973
 # The browser client, as WebAssembly, and the game code (QVMs) that client and
 # server both run. The QVMs go in a pk3 named to outrank the incompatible ones
 # inside the demo's pak0.pk3. Nothing else from this image ships.
-FROM docker.io/emscripten/emsdk:7.0.4@sha256:a07f5b78a1667abd910569133c3179ce6b3ed3d598789dd4b1b9cb5ff609ef88 AS web
+FROM docker.io/emscripten/emsdk:7.0.5@sha256:a6f0feee5de8397aeec44ca9c01010e04b51dab9e78ac913db5f7a58750e99da AS web
 
 # Two changes to the client, both for Chromium-based browsers. The build
 # fails if either no longer applies.
