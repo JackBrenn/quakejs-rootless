@@ -55,5 +55,6 @@ button {
 button:disabled { background: #444; cursor: default; }
 
 #status { min-height: 1.5em; color: #fff; }
-#source { font-size: 0.85em; }
+#source, #version { font-size: 0.85em; }
+#version { color: #888; }
 a { color: #e88; }

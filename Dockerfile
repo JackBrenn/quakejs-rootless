@@ -100,6 +100,13 @@ COPY --from=source /ioq3.tar.gz /srv/www/source/
 COPY Dockerfile /srv/www/source/
 COPY server.cfg /etc/quakejs/
 COPY COPYING LICENSE.MIT /usr/share/doc/quakejs-rootless/
+# The page that asks players to accept the licence shows which release it is.
+# The release workflow passes the version; any other build shows "dev". The
+# build fails if the version is not one, or the page has no place for it.
+ARG VERSION=dev
+RUN printf '%s\n' "$VERSION" | grep -Eqx '[0-9A-Za-z.+-]+' && \
+    [ "$(grep -c '@VERSION@' /srv/www/index.html)" = 1 ] && \
+    sed -i "s/@VERSION@/$VERSION/" /srv/www/index.html
 RUN mkdir base && \
     chmod -R u=rwX,go=rX /quakejs /srv/www /etc/quakejs /usr/share/doc/quakejs-rootless && \
     find /srv/www -type f -exec sh -c 'touch -d "@$((0x$(sha256sum "$1" | cut -c1-7)))" "$1"' _ {} \;

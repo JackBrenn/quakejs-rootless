@@ -93,6 +93,10 @@ podman login dhi.io
 podman build -t quakejs-rootless .
 ```
 
+The page that asks players to accept the licence shows the image's version:
+the release number in a published image, and `dev` in your own build unless
+you pass one with `--build-arg VERSION=…`.
+
 `test/smoke.sh` builds the image, runs it and checks that it serves the game.
 
 ## Licensing

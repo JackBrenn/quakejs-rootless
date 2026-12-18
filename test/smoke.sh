@@ -10,7 +10,10 @@ port=${PORT:-18080}
 name=quakejs-smoke-$$
 url=http://127.0.0.1:$port
 
-[ -n "${1:-}" ] || "$engine" build -t "$image" .
+# A build made here is given a version to look for on the page; an image
+# passed in shows whichever it was built as.
+version='[0-9A-Za-z.+-]+'
+[ -n "${1:-}" ] || { version=0.0.0-smoke; "$engine" build --build-arg "VERSION=$version" -t "$image" .; }
 trap '"$engine" rm -f "$name" >/dev/null 2>&1' EXIT
 "$engine" run -d --name "$name" -p "127.0.0.1:$port:8080" "$image" >/dev/null
 
@@ -24,6 +27,7 @@ for i in $(seq 90); do
 done
 
 curl -fsS "$url/" | grep -q main.js || fail "index page"
+curl -fsS "$url/" | grep -Eq "QuakeJS Rootless $version<" || fail "version on the index page"
 curl -fsSI "$url/" | grep -qi '^x-content-type-options: nosniff' || fail "security headers"
 curl -fsSI "$url/ioquake3.wasm" | grep -qi '^content-type: application/wasm' || fail "engine not served as WebAssembly"
 curl -fsS "$url/assets/baseq3/" | grep -q pak100.pk3 || fail "game data listing"
