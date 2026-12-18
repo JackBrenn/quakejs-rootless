@@ -38,7 +38,7 @@ RUN mkdir /ioq3 && tar -xzf /tmp/ioq3.tar.gz -C /ioq3 --strip-components=1 && \
 # nginx-light, and the game server compiled for Linux. The base image lacks the
 # adm and www-data accounts and the update-rc.d tool that the nginx packages'
 # install scripts expect.
-FROM dhi.io/debian-base:trixie-debian13-dev@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba AS native
+FROM dhi.io/debian-base:trixie-debian13-dev@sha256:c821d6a33d76d26c844209ba38b2e014b8a48224f1511d573639c48f47186d6e AS native
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN echo 'adm:x:4:' >> /etc/group && \
@@ -83,7 +83,7 @@ RUN tail -n +165 /tmp/linuxq3ademo-1.11-6.x86.gz.sh | tar -xzO Help/Q3A_EULA.txt
 # whether a file changed by its time and size, so each served file gets a time
 # taken from its content: a new image then only makes players download again
 # what really changed.
-FROM dhi.io/node:24-debian13-dev@sha256:9d6d0834b09e611ed84ee29b558180d27a9ad3b0aded359717dcace07b7b3fe8 AS node
+FROM dhi.io/node:24-debian13-dev@sha256:b9990c7e1497a64a023bd19e879fe7b7756b6677e96519187d391c528223d6e6 AS node
 
 WORKDIR /quakejs
 COPY quakejs/package.json quakejs/package-lock.json ./
@@ -104,7 +104,7 @@ RUN mkdir base && \
     chmod -R u=rwX,go=rX /quakejs /srv/www /etc/quakejs /usr/share/doc/quakejs-rootless && \
     find /srv/www -type f -exec sh -c 'touch -d "@$((0x$(sha256sum "$1" | cut -c1-7)))" "$1"' _ {} \;
 
-FROM dhi.io/debian-base:trixie-debian13@sha256:20f5c07f5840c059214bfe1c56063795e0af65785bb358bce5c136485a3cab82
+FROM dhi.io/debian-base:trixie-debian13@sha256:f25b24692a733466451dfb1a39af9bba2c665b5763d3f055d46530ca8f324ccf
 
 COPY --from=node /usr/bin/node /usr/bin/node
 COPY --from=node /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 /usr/lib/x86_64-linux-gnu/
